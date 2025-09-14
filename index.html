@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simplotel Assignment</title>
+  <style>
+    body {
+      padding: 0;
+      margin: 0;
+      font-family: "Times New Roman", Times, serif;
+      background: linear-gradient(to right, #fdf497, #efa3d7);
+    }
+
+    header {
+      width: 100%;
+      background-color: tomato;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      font-weight: 1000;
+      letter-spacing: 3px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+      position: relative;
+    }
+
+    .top-bar {
+      margin: 5px 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+      display: block;
+      cursor: pointer;
+    }
+
+    .menu-toggle img {
+      height: 40px;
+    }
+
+    .dropdown {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      background-color: tomato;
+      text-align: center;
+      padding: 10px 0;
+      position: absolute;
+      top: 60px;
+      left: 0;
+    }
+
+    .dropdown .top-bar {
+      padding: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .dropdown.show {
+      display: flex;
+    }
+
+    .parent {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin: 20px;
+    }
+
+    .child-1 {
+      flex: 1 1 400px;
+      max-width: 600px;
+      text-align: left;
+      margin: 20px;
+      padding: 20px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .child-1 h1 {
+      letter-spacing: 2px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+      font-size: 2rem;
+    }
+
+    .child-1 p {
+      line-height: 1.6;
+    }
+
+    .child-1 button {
+      background-color: #fd5949;
+      color: white;
+      border: none;
+      padding: 12px 40px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .child-2 {
+      flex: 1 1 400px;
+      max-width: 1000px;
+      margin: 20px;
+    }
+
+    .child-2 img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .son {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px;
+      padding: 20px;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .image-section {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .column-1 {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .column-1 img {
+      width: 100%;
+      max-width: 250px;
+      max-height: 250px;
+      object-fit: cover;
+    }
+
+    .column-2 img {
+        width: 100%;
+        max-width: 250px;
+        height: 520px;
+        object-fit: cover;
+      }
+  
+    .c3 {
+      background-color: #fd5949;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 600px;
+    }
+
+    .c3 h6 {
+      font-size: 14px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: #0f0e0e;
+      letter-spacing: 4px;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+
+    .c3 p {
+      font-size: 28px;
+      font-weight: bold;
+      color: black;
+      letter-spacing: 10px;
+      margin-bottom: 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      word-break: break-word;
+    }
+
+    .c3 button {
+      background-color: transparent;
+      border: none;
+      color: black;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      font-weight: bold;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .c3 button img {
+      margin-left: 10px;
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .child-1 h1 {
+        font-size: 1.5rem;
+      }
+
+      .child-1 p {
+        font-size: 14px;
+      }
+
+      .c3 {
+        align-items: center;
+        text-align: center;
+      }
+
+      .c3 p {
+        font-size: 22px;
+        letter-spacing: 6px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .child-1 h1 {
+        font-size: 1.3rem;
+      }
+
+      .child-1 p {
+        font-size: 13px;
+      }
+
+      .c3 p {
+        font-size: 18px;
+        letter-spacing: 4px;
+      }
+
+      .c3 h6 {
+        font-size: 12px;
+      }
+
+      .menu-toggle img {
+        height: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav-links">
+      <div class="top-bar">Home</div>
+      <div class="top-bar">Order</div>
+      <div class="top-bar">Food</div>
+      <div class="top-bar">Restaurant</div>
+      <div class="top-bar">Testimonials</div>
+      <div class="top-bar">Contact Us</div>
+    </div>
+    <div class="menu-toggle">
+      <img src="menu-bar.png" alt="menu bar">
+    </div>
+    <div class="dropdown" id="mobileMenu">
+      <div class="top-bar">Home</div>
+      <div class="top-bar">Order</div>
+      <div class="top-bar">Food</div>
+      <div class="top-bar">Restaurant</div>
+      <div class="top-bar">Testimonials</div>
+      <div class="top-bar">Contact Us</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="parent">
+      <div class="child-1">
+        <h1>LOREM IPSUM</h1><br>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus id est vitae dolor rhoncus tristique.
+          Maecenas metus quam, rhoncus euismod lorem in, sollicitudin viverra eros. Donec dictum luctus quam ut
+          tristique. Curabitur nec faucibus purus. Quisque congue sem nec justo mollis, in tincidunt erat pretium.
+          Sed pulvinar, massa ac porta viverra.</p><br>
+        <button>Click Me</button>
+      </div>
+      <div class="child-2">
+        <img src="pexels-robin-stickel-70497.jpg" alt="Food">
+      </div>
+    </div>
+
+    <div class="son">
+      <div class="image-section">
+        <div class="column-1">
+          <img src="pexels-rachel-claire-6752433.jpg" alt="">
+          <img src="pexels-eva-bronzini-6141651.jpg" alt="">
+        </div>
+        <div class="column-2">
+          <img src="pexels-mister-mister-3434523.jpg" alt="">
+        </div>
+      </div>
+      <div class="c3">
+        <h6>Lorem ipsum</h6>
+        <p>LOREM IPSUM<br>SET ADEMIR</p>
+        <button>Click <img src="icons8-arrow-30.png" alt=""></button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', () => {
+      if (window.innerWidth <= 768) { // only work on mobile
+        mobileMenu.classList.toggle('show');
+      }
+    });
+  </script>
+</body>
+
+</html>
